@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hiatus Game — Jun–Nov 2026</title>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="https://apis.google.com/js/api.js" async></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bone:#F0EBE0;
+  --worked:#E4DDD0;
+  --ink:#111008;
+  --gold:#C8932A;
+  --rose:#C47A7A;
+  --sky:#6A9AB8;
+  --olive:#6B7A3E;
+  --orange:#C45E2A;
+  --chalk:#F5F2EC;
+  --red:#B94040;
+}
+body{
+  background:var(--bone);
+  color:var(--ink);
+  font-family:'IBM Plex Mono',monospace;
+  min-height:100vh;
+  padding:3rem 1.5rem 5rem;
+}
+.wrap{max-width:700px;margin:0 auto;}
+
+/* HEADER */
+.header{margin-bottom:4rem;padding-bottom:2rem;border-bottom:6px solid var(--ink);}
+.header-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(17,16,8,0.45);margin-bottom:1rem;}
+.header h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,14vw,120px);line-height:0.88;color:var(--ink);letter-spacing:-1px;margin-bottom:1.5rem;}
+.header h1 span{display:block;color:var(--gold);-webkit-text-stroke:2px var(--ink);}
+.header-meta{display:flex;gap:2rem;align-items:flex-end;flex-wrap:wrap;}
+.header-stat{border-left:3px solid var(--ink);padding-left:12px;}
+.header-stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(17,16,8,0.45);margin-bottom:2px;}
+.header-stat-value{font-size:18px;font-weight:700;color:var(--ink);}
+.header-tag{margin-left:auto;background:#00E87A;color:var(--ink);font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;padding:6px 16px;align-self:flex-end;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);}
+
+/* SECTIONS */
+.section{margin-bottom:3.5rem;}
+.section-head{display:flex;align-items:center;gap:16px;margin-bottom:1.5rem;}
+.section-num{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;flex-shrink:0;padding:2px 10px;border:3px solid var(--ink);}
+.section-num.n01{background:#E8391A;color:#F0EBE0;}
+.section-num.n02{background:#1A3A8F;color:#F0EBE0;}
+.section-num.n03{background:#D4952A;color:#111008;}
+.section-num.n04{background:#2D6E4A;color:#F0EBE0;}
+.section-num.n05{background:#7B2D8B;color:#F0EBE0;}
+.section-num.n06{background:#C43030;color:#F0EBE0;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:4px;flex:1;}
+
+/* LIVE DASHBOARD */
+.dashboard{border:3px solid var(--ink);background:var(--chalk);position:relative;overflow:hidden;}
+
+.dash-header{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  border-bottom:3px solid var(--ink);
+}
+.dash-stat{
+  padding:16px;
+  border-right:2px solid var(--ink);
+}
+.dash-stat:last-child{border-right:none;}
+.dash-stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(17,16,8,0.45);margin-bottom:4px;}
+.dash-stat-value{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;color:var(--ink);}
+.dash-stat-value.over{color:var(--red);}
+.dash-stat-value.good{color:var(--olive);}
+.dash-stat-value.warn{color:var(--orange);}
+
+.dash-bar-wrap{padding:16px;border-bottom:2px solid var(--ink);}
+.dash-bar-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(17,16,8,0.45);margin-bottom:8px;display:flex;justify-content:space-between;}
+.dash-bar{height:20px;background:rgba(17,16,8,0.08);border:2px solid var(--ink);overflow:hidden;}
+.dash-bar-fill{height:100%;background:var(--olive);transition:width 0.4s ease;position:relative;}
+.dash-bar-fill::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(255,255,255,0.15) 6px,rgba(255,255,255,0.15) 12px);}
+.dash-bar-fill.warn{background:var(--orange);}
+.dash-bar-fill.over{background:var(--red);}
+
+.dash-month-select{
+  padding:12px 16px;
+  border-bottom:2px solid var(--ink);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--worked);
+}
+.dash-month-select label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(17,16,8,0.5);}
+
+/* CSV IMPORT */
+.csv-import{padding:14px 16px;border-bottom:2px solid var(--ink);background:var(--worked);display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.csv-import-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(17,16,8,0.5);}
+.csv-file-btn{
+  background:var(--ink);color:var(--bone);
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;
+  border:2px solid var(--ink);padding:5px 14px;cursor:pointer;
+  transition:background 0.1s;white-space:nowrap;
+}
+.csv-file-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+.csv-msg{font-size:11px;font-weight:700;letter-spacing:1px;min-height:14px;flex:1;}
+.csv-msg.ok{color:var(--olive);}
+.csv-msg.err{color:var(--red);}
+#csvFileInput{display:none;}
+
+/* QUICK ADD (kept for reference, hidden) */
+.quick-add{display:none;}
+
+select,input[type="number"]{
+  background:var(--bone);
+  border:2px solid var(--ink);
+  color:var(--ink);
+  padding:8px 10px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  appearance:none;
+  -webkit-appearance:none;
+  height:40px;
+}
+select{cursor:pointer;}
+select:focus,input:focus{outline:none;background:var(--chalk);}
+#catSelect{width:180px;}
+#amountInput{width:130px;}
+
+.btn{
+  background:var(--ink);
+  border:2px solid var(--ink);
+  color:var(--bone);
+  padding:8px 20px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:16px;
+  letter-spacing:2px;
+  cursor:pointer;
+  height:40px;
+  transition:background 0.1s;
+  white-space:nowrap;
+}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);}
+.btn-sm{font-size:12px;padding:4px 12px;height:auto;letter-spacing:1px;}
+
+.add-msg{font-size:11px;margin-top:8px;min-height:14px;font-weight:700;letter-spacing:1px;}
+
+/* CATEGORY BREAKDOWN */
+.cat-breakdown{padding:16px;}
+.cat-breakdown-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(17,16,8,0.45);margin-bottom:12px;}
+
+.cat-live-row{
+  display:grid;
+  grid-template-columns:160px 1fr 80px 80px 50px;
+  gap:6px 8px;
+  align-items:center;
+  padding:8px 0;
+  border-bottom:1px solid rgba(17,16,8,0.1);
+  font-size:12px;
+  cursor:pointer;
+  transition:background 0.1s;
+}
+.cat-live-row:hover{background:rgba(17,16,8,0.03);}
+.cat-live-row:last-child{border-bottom:none;}
+.cat-inline-input{
+  display:none;
+  width:100%;
+  background:var(--chalk);
+  border:2px solid var(--ink);
+  color:var(--ink);
+  padding:4px 8px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  height:32px;
+}
+.cat-live-row.editing .cat-inline-input{display:block;}
+.cat-live-row.editing .cat-mini-bar-wrap{display:none;}
+.cat-add-hint{font-size:9px;color:rgba(17,16,8,0.3);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+
+.cat-live-name{color:var(--ink);font-size:13px;}
+.cat-mini-bar-wrap{background:rgba(17,16,8,0.07);height:6px;border:1px solid rgba(17,16,8,0.15);overflow:hidden;}
+.cat-mini-fill{height:100%;background:var(--olive);transition:width 0.3s;}
+.cat-mini-fill.warn{background:var(--orange);}
+.cat-mini-fill.over{background:var(--red);}
+.cat-spent{text-align:right;font-weight:700;font-size:12px;}
+.cat-spent.over{color:var(--red);}
+.cat-target-label{text-align:right;font-size:11px;color:rgba(17,16,8,0.4);font-style:italic;}
+.cat-edit-btn{
+  background:transparent;
+  border:1px solid rgba(17,16,8,0.2);
+  color:rgba(17,16,8,0.4);
+  font-family:'IBM Plex Mono',monospace;
+  font-size:9px;
+  padding:2px 6px;
+  cursor:pointer;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.cat-edit-btn:hover{border-color:var(--ink);color:var(--ink);}
+
+.cat-total-row{
+  margin-top:10px;
+  padding-top:12px;
+  border-top:3px solid var(--ink);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.cat-total-label{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;}
+.cat-total-val{font-family:'Bebas Neue',sans-serif;font-size:22px;}
+.cat-total-val.over{color:var(--red);}
+.cat-total-val.good{color:var(--olive);}
+
+/* MONTH GRID */
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:3px solid var(--ink);position:relative;overflow:hidden;align-items:stretch;}
+.month-grid::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:#1A3A8F;z-index:1;}
+.month-card{background:var(--chalk);padding:16px 14px;border-right:2px solid var(--ink);position:relative;min-height:140px;}
+.month-card:nth-child(3n){border-right:none;}
+.month-card:nth-child(1),.month-card:nth-child(2),.month-card:nth-child(3),.month-card:nth-child(4),.month-card:nth-child(5),.month-card:nth-child(6){border-bottom:2px solid var(--ink);}
+/* Center the 7th card (November) */
+.month-card:nth-child(7){grid-column:2;border-right:2px solid var(--ink);}
+.month-card.won{background:#D8E8D0;}
+.month-card.over{background:#EDD8D2;}
+.month-card.active{background:#EDE8D0;}
+.month-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--ink);margin-bottom:2px;}
+.month-tgt{font-size:11px;color:rgba(17,16,8,0.4);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.month-travel{font-size:10px;color:var(--sky);margin-bottom:4px;letter-spacing:1px;text-transform:uppercase;font-weight:700;}
+.month-actual{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.bar{height:3px;background:rgba(17,16,8,0.1);margin-bottom:6px;}
+.bar-fill{height:100%;background:var(--ink);transition:width 0.6s ease;}
+.bar-fill.won{background:var(--olive);}
+.bar-fill.over{background:var(--red);}
+.month-status{font-size:11px;color:rgba(17,16,8,0.5);}
+.month-status.good{color:var(--olive);font-weight:700;}
+.month-status.bad{color:var(--red);font-weight:700;}
+.month-reward{font-size:10px;color:var(--olive);margin-top:4px;letter-spacing:1px;text-transform:uppercase;}
+.win-mark{position:absolute;top:10px;right:12px;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--olive);opacity:0.35;transform:rotate(-12deg);}
+
+/* SECTION TOP BARS — matching section number colors */
+.dashboard{position:relative;overflow:hidden;}
+.dashboard::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:#E8391A;}
+
+.month-grid{position:relative;}
+
+.meter-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:#D4952A;}
+
+.targets-wrap{position:relative;overflow:hidden;}
+.targets-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:#2D6E4A;}
+
+.rewards-wrap{position:relative;overflow:hidden;}
+.rewards-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:#7B2D8B;}
+
+.challenges-wrap{position:relative;overflow:hidden;}
+.challenges-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:8px;background:#C43030;}
+
+/* SAVINGS METER */
+.meter-wrap{border:3px solid var(--ink);padding:28px 28px 32px;padding-top:24px;background:var(--bone);position:relative;overflow:hidden;}
+.meter-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(17,16,8,0.4);margin-bottom:20px;margin-top:8px;}
+.meter-track{height:32px;background:rgba(17,16,8,0.07);border:2px solid var(--ink);margin-bottom:8px;position:relative;overflow:hidden;}
+.meter-fill{height:100%;background:var(--gold);transition:width 1s ease;position:relative;}
+.meter-fill::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(255,255,255,0.15) 6px,rgba(255,255,255,0.15) 12px);}
+.meter-range{display:flex;justify-content:space-between;font-size:11px;color:rgba(17,16,8,0.4);margin-bottom:28px;font-style:italic;}
+.meter-big{font-family:'Bebas Neue',sans-serif;font-size:96px;color:var(--ink);line-height:0.9;letter-spacing:-2px;position:relative;}
+.meter-big::after{content:attr(data-pct);position:absolute;top:0;right:0;font-size:18px;color:var(--gold);letter-spacing:2px;font-weight:400;line-height:1;}
+.meter-sub{font-size:12px;color:rgba(17,16,8,0.45);letter-spacing:2px;text-transform:uppercase;margin-top:10px;}
+.meter-goal-line{margin-top:24px;padding-top:20px;border-top:1px dashed rgba(17,16,8,0.2);display:flex;justify-content:space-between;align-items:center;}
+.meter-goal-label{font-size:11px;color:rgba(17,16,8,0.45);letter-spacing:1px;text-transform:uppercase;}
+.meter-goal-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--olive);}
+.win-banner{display:none;margin-top:20px;padding:16px 20px;background:var(--gold);border:3px solid var(--ink);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--ink);text-align:center;}
+
+/* TARGETS TABLE */
+.targets-wrap{border:3px solid var(--ink);}
+.target-row{display:grid;grid-template-columns:1fr 90px 70px;gap:0;align-items:stretch;border-bottom:1px solid rgba(17,16,8,0.12);height:48px;}
+.target-name{padding:10px 16px;font-size:13px;color:var(--ink);border-right:1px solid rgba(17,16,8,0.12);display:flex;align-items:center;}
+.target-amt{padding:10px 14px;font-size:13px;font-weight:700;color:rgba(17,16,8,0.6);text-align:right;border-right:1px solid rgba(17,16,8,0.12);display:flex;align-items:center;justify-content:flex-end;font-style:italic;}
+.target-tag{padding:10px 12px;display:flex;align-items:center;justify-content:center;}
+.tag{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 8px;}
+.tag-cut{background:var(--orange);color:var(--bone);}
+.tag-keep{background:var(--olive);color:var(--bone);}
+.tag-fixed{background:var(--ink);color:var(--bone);}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:16px;background:var(--ink);color:var(--bone);}
+.total-label{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;}
+.total-amt{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);}
+
+/* REWARDS */
+.rewards-wrap{display:grid;grid-template-columns:repeat(2,1fr);border:3px solid var(--ink);}
+.reward{padding:20px;border-bottom:2px solid var(--ink);border-right:2px solid var(--ink);background:var(--chalk);}
+.reward:nth-child(2n){border-right:none;}
+.reward:nth-child(3),.reward:nth-child(4){border-bottom:none;}
+.reward-icon{font-size:32px;margin-bottom:10px;line-height:1;}
+.reward-marker{display:none;}
+.reward-body{padding:0;}
+.reward-title{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:1px;color:var(--ink);margin-bottom:6px;}
+.reward-desc{font-size:12px;color:rgba(17,16,8,0.6);line-height:1.8;}
+
+/* CHALLENGES */
+.challenges-wrap{border:3px solid var(--ink);}
+.challenge{display:grid;grid-template-columns:36px 1fr;border-bottom:1px solid rgba(17,16,8,0.1);height:110px;}
+.challenge:last-child{border-bottom:none;}
+.challenge:nth-child(1) .cs{background:var(--gold);}
+.challenge:nth-child(2) .cs{background:var(--sky);}
+.challenge:nth-child(3) .cs{background:var(--olive);}
+.challenge:nth-child(4) .cs{background:var(--rose);}
+.challenge:nth-child(5) .cs{background:var(--orange);}
+.challenge:nth-child(6) .cs{background:var(--olive);}
+.challenge:nth-child(7) .cs{background:var(--sky);}
+.cs{
+  width:36px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  writing-mode:vertical-lr;
+  text-orientation:upright;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:11px;
+  letter-spacing:3px;
+  color:rgba(0,0,0,0.75);
+  padding:12px 0;
+}
+.challenge-body{padding:16px 20px;}
+.challenge-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:1px;color:var(--ink);margin-bottom:4px;}
+.challenge-desc{font-size:13px;color:rgba(17,16,8,0.6);line-height:1.8;}
+
+/* SHARE */
+.share-btn{
+  background:var(--gold);color:var(--ink);
+  font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;
+  border:2px solid var(--ink);padding:6px 18px;cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink);transition:all 0.1s;
+}
+.share-btn:hover{background:var(--olive);color:var(--bone);}
+.share-msg{font-size:11px;font-weight:700;color:var(--olive);letter-spacing:1px;margin-left:8px;}
+
+/* SNAPSHOT PAGE */
+.snapshot-wrap{max-width:700px;margin:0 auto;padding:3rem 1.5rem 5rem;display:none;}
+.snap-header{margin-bottom:2.5rem;padding-bottom:1.5rem;border-bottom:6px solid var(--ink);}
+.snap-eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(17,16,8,0.4);margin-bottom:0.5rem;}
+.snap-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,10vw,80px);line-height:0.88;color:var(--ink);margin-bottom:1rem;}
+.snap-title span{color:var(--gold);}
+.snap-date{font-size:11px;letter-spacing:2px;color:rgba(17,16,8,0.4);text-transform:uppercase;}
+.snap-section{margin-bottom:2.5rem;}
+.snap-section-head{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--ink);border-bottom:3px solid var(--ink);padding-bottom:4px;margin-bottom:1rem;}
+.snap-status{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;margin-bottom:6px;}
+.snap-status.good{color:var(--olive);}
+.snap-status.warn{color:var(--orange);}
+.snap-status.bad{color:var(--red);}
+.snap-month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:3px solid var(--ink);margin-bottom:1rem;}
+.snap-month-card{background:var(--chalk);padding:14px 12px;border-right:2px solid var(--ink);}
+.snap-month-card:nth-child(3n){border-right:none;}
+.snap-month-card:nth-child(1),.snap-month-card:nth-child(2),.snap-month-card:nth-child(3){border-bottom:2px solid var(--ink);}
+.snap-month-card.won{background:#D8E8D0;}
+.snap-month-card.over{background:#EDD8D2;}
+.snap-cat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(17,16,8,0.08);}
+.snap-cat-row:last-child{border-bottom:none;}
+.snap-cat-name{font-size:13px;}
+.snap-cat-right{text-align:right;}
+.snap-cat-spent{font-size:13px;font-weight:700;}
+.snap-cat-spent.over{color:var(--red);}
+.snap-cat-budget{font-size:10px;color:rgba(17,16,8,0.4);}
+.snap-bar{height:4px;background:rgba(17,16,8,0.08);margin-top:4px;}
+.snap-bar-fill{height:100%;background:var(--olive);}
+.snap-bar-fill.warn{background:var(--orange);}
+.snap-bar-fill.over{background:var(--red);}
+.snap-meter-big{font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:1;color:var(--olive);margin-bottom:4px;}
+.snap-meter-track{height:24px;background:rgba(17,16,8,0.07);border:2px solid var(--ink);margin-bottom:6px;}
+.snap-meter-fill{height:100%;background:var(--gold);}
+.snap-coda{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;text-align:center;padding:16px;background:var(--ink);color:var(--bone);margin-top:2rem;}
+.snap-coda span{color:#00E87A;}
+
+/* SYNC STATUS */
+.sync-bar{
+  position:fixed;top:0;left:0;right:0;
+  background:var(--ink);color:var(--bone);
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;
+  padding:6px 16px;display:flex;align-items:center;justify-content:space-between;
+  z-index:1000;
+}
+.sync-status{display:flex;align-items:center;gap:8px;}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--rose);}
+.sync-dot.ok{background:#00E87A;}
+.sync-dot.syncing{background:var(--gold);animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.sync-btn{
+  background:transparent;border:1px solid rgba(255,255,255,0.3);
+  color:var(--bone);font-family:'IBM Plex Mono',monospace;font-size:10px;
+  letter-spacing:1px;padding:3px 10px;cursor:pointer;text-transform:uppercase;
+}
+.sync-btn:hover{background:rgba(255,255,255,0.1);}
+body{padding-top:calc(3rem + 34px)!important;}
+
+/* GOOGLE SIGN IN OVERLAY */
+.g-signin-overlay{
+  position:fixed;inset:0;background:var(--bone);z-index:2000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+}
+.g-signin-overlay h2{font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--ink);letter-spacing:2px;text-align:center;}
+.g-signin-overlay p{font-size:13px;color:rgba(17,16,8,0.6);text-align:center;max-width:320px;line-height:1.8;}
+
+.footer{margin-top:4rem;padding-top:1.5rem;border-top:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-left{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:rgba(17,16,8,0.25);}
+.footer-right{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(17,16,8,0.25);}
+
+@media(max-width:520px){
+  .month-grid{grid-template-columns:repeat(2,1fr);}
+  .month-card:nth-child(3n){border-right:2px solid var(--ink);}
+  .month-card:nth-child(2n){border-right:none;}
+  .header h1{font-size:64px;}
+  .meter-big{font-size:48px;}
+  .dash-header{grid-template-columns:1fr 1fr;}
+  .cat-live-row{grid-template-columns:130px 1fr 70px 70px 40px;}
+}
+</style>
+</head>
+<body>
+
+<!-- GOOGLE SIGN IN OVERLAY -->
+<div class="g-signin-overlay" id="signinOverlay">
+  <h2>The Hiatus<br>Game</h2>
+  <p>Sign in with Google to load your data from any device.</p>
+  <div id="googleSignInBtn"></div>
+</div>
+
+<!-- SYNC STATUS BAR -->
+<div class="sync-bar" id="syncBar" style="display:none;">
+  <div class="sync-status">
+    <div class="sync-dot" id="syncDot"></div>
+    <span id="syncLabel">Not connected</span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <span id="syncUser" style="opacity:0.4;font-size:10px;"></span>
+    <button class="sync-btn" onclick="saveToDrive()">↑ Save</button>
+    <button class="sync-btn" onclick="signOut()">Sign out</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="header">
+  <div class="header-eyebrow">Jun — Nov 2026</div>
+  <h1>The<br><span>Hiatus</span><br>Game</h1>
+  <div class="header-meta">
+    <div class="header-stat"><div class="header-stat-label">Monthly income</div><div class="header-stat-value">$6,000</div></div>
+    <div class="header-stat"><div class="header-stat-label">Normal target</div><div class="header-stat-value">$14,782</div></div>
+    <div class="header-stat"><div class="header-stat-label">July target</div><div class="header-stat-value">$17,132</div></div>
+    <div class="header-tag">By choice</div>
+  </div>
+</div>
+
+<!-- 01 LIVE DASHBOARD -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num n01">01</div>
+    <div class="section-title">This month — live</div>
+  </div>
+  <div class="dashboard">
+
+    <div class="dash-month-select">
+      <label>Tracking:</label>
+      <select id="activeMonth" onchange="switchMonth()">
+        <option value="0">May</option>
+        <option value="1">June</option>
+        <option value="2">July</option>
+        <option value="3">August</option>
+        <option value="4">September</option>
+        <option value="5">October</option>
+        <option value="6">November</option>
+      </select>
+    </div>
+
+    <div class="dash-header">
+      <div class="dash-stat">
+        <div class="dash-stat-label">Spent so far</div>
+        <div class="dash-stat-value" id="dashSpent">$0</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-label">Target</div>
+        <div class="dash-stat-value" id="dashTarget">$14,782</div>
+      </div>
+      <div class="dash-stat">
+        <div class="dash-stat-label">Remaining</div>
+        <div class="dash-stat-value" id="dashRemaining">$14,782</div>
+      </div>
+    </div>
+
+    <div class="dash-bar-wrap">
+      <div class="dash-bar-label">
+        <span>Month progress</span>
+        <span id="dashPct">0%</span>
+      </div>
+      <div class="dash-bar"><div class="dash-bar-fill" id="dashFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="csv-import">
+      <span class="csv-import-label">Import from Simplifi:</span>
+      <input type="file" id="csvFileInput" accept=".csv" onchange="importCSV(this)">
+      <button class="csv-file-btn" onclick="document.getElementById('csvFileInput').click()">📂 Import CSV</button>
+      <span class="csv-msg" id="csvMsg"></span>
+    </div>
+
+    <div class="cat-breakdown">
+      <div class="cat-breakdown-title">Category breakdown — <span id="breakdownMonth">June</span></div>
+      <div id="catRows"></div>
+      <div class="cat-total-row">
+        <span class="cat-total-label">Total spent</span>
+        <span class="cat-total-val" id="catTotal">$0</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 02 SCOREBOARD -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num n02">02</div>
+    <div class="section-title">Scoreboard</div>
+  </div>
+  <div class="month-grid" id="monthGrid"></div>
+</div>
+
+<!-- 03 SAVINGS METER -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num n03">03</div>
+    <div class="section-title">Savings meter</div>
+  </div>
+  <div class="meter-wrap">
+    <div class="meter-label">Total saved vs doing nothing</div>
+    <div class="meter-track"><div class="meter-fill" id="meterFill" style="width:0%"></div></div>
+    <div class="meter-range"><span>$0</span><span>Goal: $21,822</span></div>
+    <div class="meter-big" id="meterSaved" data-pct="0%">$0</div>
+    <div class="meter-sub">saved this hiatus</div>
+    <div class="meter-goal-line">
+      <span class="meter-goal-label">Grand prize threshold</span>
+      <span class="meter-goal-val">$44,692 burn or under</span>
+    </div>
+    <div class="win-banner" id="winBanner">Grand prize unlocked — YOLO fund</div>
+  </div>
+</div>
+
+<!-- 04 RULES -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num n04">04</div>
+    <div class="section-title">The rules</div>
+  </div>
+  <div class="targets-wrap">
+    <div class="target-row"><span class="target-name">Home (mortgage + maintenance)</span><span class="target-amt">$6,148</span><div class="target-tag"><span class="tag tag-fixed">fixed</span></div></div>
+    <div class="target-row"><span class="target-name">Shopping</span><span class="target-amt">$500</span><div class="target-tag"><span class="tag tag-cut">cut hard</span></div></div>
+    <div class="target-row"><span class="target-name">Cash / housekeeper</span><span class="target-amt">$1,679</span><div class="target-tag"><span class="tag tag-fixed">fixed</span></div></div>
+    <div class="target-row"><span class="target-name">Groceries</span><span class="target-amt">$700</span><div class="target-tag"><span class="tag tag-cut">cut</span></div></div>
+    <div class="target-row"><span class="target-name">Dining & drinks</span><span class="target-amt">$800</span><div class="target-tag"><span class="tag tag-cut">cut</span></div></div>
+    <div class="target-row"><span class="target-name">Personal care</span><span class="target-amt">$350</span><div class="target-tag"><span class="tag tag-cut">cut</span></div></div>
+    <div class="target-row"><span class="target-name">Health</span><span class="target-amt">$493</span><div class="target-tag"><span class="tag tag-keep">keep</span></div></div>
+    <div class="target-row"><span class="target-name">Utilities + phone</span><span class="target-amt">$463</span><div class="target-tag"><span class="tag tag-keep">keep</span></div></div>
+    <div class="target-row"><span class="target-name">Auto & transport</span><span class="target-amt">$434</span><div class="target-tag"><span class="tag tag-keep">keep</span></div></div>
+    <div class="target-row"><span class="target-name">Gifts</span><span class="target-amt">$150</span><div class="target-tag"><span class="tag tag-cut">cut</span></div></div>
+    <div class="target-row"><span class="target-name">Pets</span><span class="target-amt">$247</span><div class="target-tag"><span class="tag tag-keep">keep</span></div></div>
+    <div class="target-row"><span class="target-name">Entertainment + movies</span><span class="target-amt">$150</span><div class="target-tag"><span class="tag tag-cut">cut</span></div></div>
+    <div class="target-row"><span class="target-name">Fitness (normalized)</span><span class="target-amt">$214</span><div class="target-tag"><span class="tag tag-keep">keep</span></div></div>
+    <div class="target-row"><span class="target-name">Home variable / repairs</span><span class="target-amt">$150</span><div class="target-tag"><span class="tag tag-cut">cut</span></div></div>
+    <div class="target-row"><span class="target-name">Charity</span><span class="target-amt">$100</span><div class="target-tag"><span class="tag tag-cut">reduce</span></div></div>
+    <div class="total-row"><span class="total-label">Monthly target</span><span class="total-amt">$14,782</span></div>
+  </div>
+</div>
+
+<!-- 05 REWARDS -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num n05">05</div>
+    <div class="section-title">YOLO rewards</div>
+  </div>
+  <div class="rewards-wrap">
+    <div class="reward"><div class="reward-icon">🍽️</div><div class="reward-body"><div class="reward-title">Monthly — hit target or under</div><div class="reward-desc">One dinner out, no guilt, fully intentional. Pick somewhere you've been wanting to try.</div></div></div>
+    <div class="reward"><div class="reward-icon">💰</div><div class="reward-body"><div class="reward-title">Beat the target — every dollar under goes in the pot</div><div class="reward-desc">Track it on the fridge. Watch it grow. His pick on how to spend it.</div></div></div>
+    <div class="reward"><div class="reward-icon">🏆</div><div class="reward-body"><div class="reward-title">Grand prize — total burn $44,692 or under</div><div class="reward-desc">Something real from the YOLO fund. A trip. An experience. Decide together before you start.</div></div></div>
+    <div class="reward"><div class="reward-icon">🃏</div><div class="reward-body"><div class="reward-title">Wildcard — shopping to $0 for a full month</div><div class="reward-desc">No purchases outside groceries and necessities for 30 days. He picks the reward.</div></div></div>
+  </div>
+</div>
+
+<!-- 06 MISSIONS -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num n06">06</div>
+    <div class="section-title">Monthly missions</div>
+  </div>
+  <div class="challenges-wrap">
+    <div class="challenge"><div class="cs">June</div><div class="challenge-body"><div class="challenge-title">The $50 dinner</div><div class="challenge-desc">Cook a restaurant-quality meal at home for under $50. Find a recipe from somewhere you've been or want to go. Music on, candles out.</div></div></div>
+    <div class="challenge"><div class="cs">July</div><div class="challenge-body"><div class="challenge-title">Free NYC week</div><div class="challenge-desc">One free NYC experience per week — museum free nights, outdoor concerts, gallery openings, film screenings. See who finds the best one.</div></div></div>
+    <div class="challenge"><div class="cs">Aug</div><div class="challenge-body"><div class="challenge-title">The grocery score</div><div class="challenge-desc">Weekly shop under $150, no compromise on quality. Farmers markets, seasonal produce. Abundant, not deprived.</div></div></div>
+    <div class="challenge"><div class="cs">Sept</div><div class="challenge-body"><div class="challenge-title">Blind wine night</div><div class="challenge-desc">Two bottles under $20 total, blind taste test at home. Score them. Keep a running log all six months.</div></div></div>
+    <div class="challenge"><div class="cs">Oct</div><div class="challenge-body"><div class="challenge-title">Neighborhood explorer</div><div class="challenge-desc">A NYC neighborhood neither of you knows well. Saturday, $40, no plan — just walk, eat cheap, get lost.</div></div></div>
+    <div class="challenge"><div class="cs">Nov</div><div class="challenge-body"><div class="challenge-title">Grow something</div><div class="challenge-desc">Window box, balcony pot, whatever you've got. Herbs, tomatoes, flowers. Free food is the best food.</div></div></div>
+    <div class="challenge"><div class="cs">All</div><div class="challenge-body"><div class="challenge-title">Record store — look only</div><div class="challenge-desc">An hour at a record store together. Just look, listen, talk about what you'd get if you weren't on a hiatus. Window shopping as a date.</div></div></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-left">Hiatus Game 2026</div>
+  <div class="footer-right">Data saves in this browser · By choice, not by force</div>
+  <button class="share-btn" onclick="shareSnapshot()">📤 Share with Hub</button>
+  <span class="share-msg" id="shareMsg"></span>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- SNAPSHOT VIEW (shown when ?snapshot= is in URL) -->
+<div class="snapshot-wrap" id="snapshotWrap"></div>
+
+<script>
+const MONTHS=['May','June','July','August','September','October','November'];
+const TARGET=14782,JULY_TARGET=17132,BASELINE=18419,SAVE_GOAL=21822;
+const KEY='hiatus_v5';
+
+function monthTarget(i){
+  if(i===0) return null; // May = baseline, no target
+  return i===2?JULY_TARGET:TARGET; // July is index 2 now
+}
+
+const CATS=[
+  {id:'shopping',    label:'Shopping',            target:500},
+  {id:'groceries',   label:'Groceries',           target:700},
+  {id:'dining',      label:'Dining & drinks',     target:800},
+  {id:'personalcare',label:'Personal care',       target:350},
+  {id:'health',      label:'Health',              target:493},
+  {id:'utilities',   label:'Utilities + phone',   target:463},
+  {id:'transport',   label:'Auto & transport',    target:434},
+  {id:'gifts',       label:'Gifts',               target:150},
+  {id:'pets',        label:'Pets',                target:247},
+  {id:'entertainment',label:'Entertainment',      target:150},
+  {id:'fitness',     label:'Fitness',             target:214},
+  {id:'home',        label:'Home variable',       target:150},
+  {id:'charity',     label:'Charity',             target:100},
+  {id:'other',       label:'Other',               target:0},
+];
+
+// ── GOOGLE DRIVE CONFIG ────────────────────────────────────
+const CLIENT_ID = '1000857543948-i76opb99fuj4dpiataku32rs5nn54vre.apps.googleusercontent.com';
+const FOLDER_ID = '1VERPa9kchPra-vopsOsWSMCvf-bnxA5U';
+const FILENAME  = 'hiatus-game-data.json';
+const SCOPES    = 'https://www.googleapis.com/auth/drive.file';
+
+let gAccessToken = null;
+let gFileId      = null;
+let gUserEmail   = '';
+let gInMemoryData = null;
+
+// ── AUTH ───────────────────────────────────────────────────
+function initGoogleAuth(){
+  google.accounts.id.initialize({
+    client_id: CLIENT_ID,
+    callback: onSignIn,
+    auto_select: true,
+  });
+  google.accounts.id.renderButton(
+    document.getElementById('googleSignInBtn'),
+    {theme:'outline', size:'large', text:'sign_in_with'}
+  );
+  // Also try silent sign-in
+  google.accounts.id.prompt();
+
+  // Load GAPI for Drive API calls
+  gapi.load('client', async ()=>{
+    await gapi.client.init({});
+  });
+}
+
+function onSignIn(response){
+  // Decode JWT to get email
+  const payload = JSON.parse(atob(response.credential.split('.')[1]));
+  gUserEmail = payload.email;
+
+  // Get an access token via OAuth2 implicit flow
+  const tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID,
+    scope: SCOPES,
+    callback: async (tokenResponse)=>{
+      if(tokenResponse.error){ setSyncStatus('error','Auth failed'); return; }
+      gAccessToken = tokenResponse.access_token;
+      gapi.client.setToken({access_token: gAccessToken});
+      document.getElementById('signinOverlay').style.display='none';
+      document.getElementById('syncBar').style.display='flex';
+      document.getElementById('syncUser').textContent = gUserEmail;
+      setSyncStatus('syncing','Loading...');
+      await loadFromDrive();
+      renderAll();
+    }
+  });
+  tokenClient.requestAccessToken({prompt:''});
+}
+
+function signOut(){
+  google.accounts.id.disableAutoSelect();
+  gAccessToken=null;gFileId=null;gInMemoryData=null;
+  document.getElementById('signinOverlay').style.display='flex';
+  document.getElementById('syncBar').style.display='none';
+}
+
+function setSyncStatus(state, label){
+  const dot=document.getElementById('syncDot');
+  const lbl=document.getElementById('syncLabel');
+  dot.className='sync-dot'+(state==='ok'?' ok':state==='syncing'?' syncing':'');
+  lbl.textContent=label;
+}
+
+// ── DRIVE LOAD / SAVE ──────────────────────────────────────
+async function findFile(){
+  const res = await gapi.client.request({
+    path:'https://www.googleapis.com/drive/v3/files',
+    params:{
+      q:`name='${FILENAME}' and '${FOLDER_ID}' in parents and trashed=false`,
+      fields:'files(id,name)',
+      spaces:'drive'
+    }
+  });
+  const files = res.result.files||[];
+  return files.length>0 ? files[0].id : null;
+}
+
+async function loadFromDrive(){
+  try{
+    setSyncStatus('syncing','Loading...');
+    gFileId = await findFile();
+    if(gFileId){
+      const res = await gapi.client.request({
+        path:`https://www.googleapis.com/drive/v3/files/${gFileId}`,
+        params:{alt:'media'}
+      });
+      gInMemoryData = typeof res.result==='string' ? JSON.parse(res.result) : res.result;
+      // Ensure 7 months
+      while(gInMemoryData.months.length<7){
+        const m={total:null,cats:{}};
+        CATS.forEach(c=>{m.cats[c.id]=0;});
+        gInMemoryData.months.push(m);
+      }
+      setSyncStatus('ok','Synced from Drive');
+    } else {
+      gInMemoryData = initData();
+      setSyncStatus('ok','New — ready to save');
+    }
+  } catch(e){
+    console.error(e);
+    gInMemoryData = initData();
+    setSyncStatus('error','Load failed — working offline');
+  }
+}
+
+async function saveToDrive(){
+  if(!gAccessToken){ setSyncStatus('error','Not signed in'); return; }
+  setSyncStatus('syncing','Saving...');
+  try{
+    const body = JSON.stringify(gInMemoryData);
+    const meta = {name:FILENAME, parents:gFileId?undefined:[FOLDER_ID]};
+    if(!gFileId){
+      // Create new file
+      const boundary='hiatus_boundary';
+      const reqBody=`--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(meta)}\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n${body}\r\n--${boundary}--`;
+      const res=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{
+        method:'POST',
+        headers:{Authorization:`Bearer ${gAccessToken}`,'Content-Type':`multipart/related; boundary=${boundary}`},
+        body:reqBody
+      });
+      const data=await res.json();
+      gFileId=data.id;
+    } else {
+      // Update existing file
+      await fetch(`https://www.googleapis.com/upload/drive/v3/files/${gFileId}?uploadType=media`,{
+        method:'PATCH',
+        headers:{Authorization:`Bearer ${gAccessToken}`,'Content-Type':'application/json'},
+        body
+      });
+    }
+    const now=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    setSyncStatus('ok',`Saved at ${now}`);
+  } catch(e){
+    console.error(e);
+    setSyncStatus('error','Save failed');
+  }
+}
+
+// ── DATA ACCESS (replaces localStorage) ───────────────────
+function loadData(){
+  if(gInMemoryData) return JSON.parse(JSON.stringify(gInMemoryData));
+  return initData();
+}
+
+function saveData(d){
+  gInMemoryData = JSON.parse(JSON.stringify(d));
+  // Auto-save to Drive (debounced)
+  clearTimeout(window._saveTimer);
+  window._saveTimer = setTimeout(saveToDrive, 1500);
+}
+
+function initData(){
+  const d={months:[]};
+  for(let i=0;i<7;i++){
+    const m={total:null,cats:{}};
+    CATS.forEach(c=>{m.cats[c.id]=0;});
+    d.months.push(m);
+  }
+  return d;
+}
+
+function getActiveIdx(){return parseInt(document.getElementById('activeMonth').value);}
+
+function monthTotal(m){
+  return CATS.reduce((s,c)=>s+(m.cats[c.id]||0),0);
+}
+
+function switchMonth(){
+  const i=getActiveIdx();
+  document.getElementById('breakdownMonth').textContent=MONTHS[i];
+  renderDashboard();
+}
+
+function addToCat(catId, val){
+  const d=loadData();
+  const i=getActiveIdx();
+  d.months[i].cats[catId]=(d.months[i].cats[catId]||0)+Math.round(val);
+  d.months[i].total=monthTotal(d.months[i]);
+  saveData(d);
+  renderAll();
+}
+
+function resetCat(catId){
+  const d=loadData();
+  const i=getActiveIdx();
+  d.months[i].cats[catId]=0;
+  d.months[i].total=monthTotal(d.months[i]);
+  saveData(d);
+  renderAll();
+}
+
+function renderDashboard(){
+  const d=loadData();
+  const i=getActiveIdx();
+  const m=d.months[i];
+  const tgt=monthTarget(i)||0;
+  const spent=monthTotal(m);
+  const remaining=tgt-spent;
+  const pct=tgt>0?Math.min((spent/tgt)*100,100):0;
+  const isMay=i===0;
+
+  const spentEl=document.getElementById('dashSpent');
+  spentEl.textContent='$'+spent.toLocaleString();
+  spentEl.className='dash-stat-value'+((!isMay&&spent>tgt)?' over':pct>80?' warn':'');
+
+  document.getElementById('dashTarget').textContent=isMay?'Baseline':('$'+tgt.toLocaleString());
+
+  const remEl=document.getElementById('dashRemaining');
+  remEl.textContent=isMay?'—':(remaining<0?'-$'+Math.abs(remaining).toLocaleString():'$'+remaining.toLocaleString());
+  remEl.className='dash-stat-value'+((!isMay&&remaining<0)?' over':remaining<tgt*0.2?' warn':' good');
+
+  document.getElementById('dashPct').textContent=isMay?'—':Math.round(pct)+'%';
+  const fill=document.getElementById('dashFill');
+  fill.style.width=isMay?'0%':pct+'%';
+  fill.className='dash-bar-fill'+((!isMay&&spent>tgt)?' over':pct>80?' warn':'');
+
+  const rows=document.getElementById('catRows');
+  rows.innerHTML='';
+  CATS.forEach(c=>{
+    const spent_c=m.cats[c.id]||0;
+    if(spent_c===0&&c.target===0)return;
+    const cpct=c.target>0?Math.min((spent_c/c.target)*100,100):spent_c>0?100:0;
+    const over=c.target>0&&spent_c>c.target;
+    const row=document.createElement('div');
+    row.className='cat-live-row';
+    row.innerHTML=`
+      <span class="cat-live-name">${c.label}<div class="cat-add-hint">tap to add</div></span>
+      <div class="cat-mini-bar-wrap"><div class="cat-mini-fill${over?' over':cpct>85?' warn':''}" style="width:${cpct}%"></div></div>
+      <input class="cat-inline-input" type="number" placeholder="$ amount" min="0" step="1" />
+      <span class="cat-spent${over?' over':''}">${'$'+spent_c.toLocaleString()}</span>
+      <span class="cat-target-label">${c.target>0?'/ $'+c.target.toLocaleString():''}</span>
+      <button class="cat-edit-btn" onclick="event.stopPropagation();resetCat('${c.id}')">clr</button>
+    `;
+
+    // click row to open inline input
+    row.addEventListener('click', function(){
+      const wasEditing = row.classList.contains('editing');
+      // close all others
+      document.querySelectorAll('.cat-live-row.editing').forEach(r=>r.classList.remove('editing'));
+      if(!wasEditing){
+        row.classList.add('editing');
+        const inp = row.querySelector('.cat-inline-input');
+        inp.value='';
+        inp.focus();
+        inp.addEventListener('keydown', function(e){
+          if(e.key==='Enter'){
+            const val=parseFloat(inp.value);
+            if(!isNaN(val)&&val>0){ addToCat(c.id, val); }
+            row.classList.remove('editing');
+          }
+          if(e.key==='Escape'){ row.classList.remove('editing'); }
+          e.stopPropagation();
+        });
+        inp.addEventListener('click', e=>e.stopPropagation());
+      }
+    });
+
+    rows.appendChild(row);
+  });
+
+  const total=monthTotal(m);
+  const totEl=document.getElementById('catTotal');
+  totEl.textContent='$'+total.toLocaleString();
+  totEl.className='cat-total-val'+(total>tgt?' over':' good');
+}
+
+function renderScoreboard(){
+  const d=loadData();
+  const grid=document.getElementById('monthGrid');
+  grid.innerHTML='';
+  const cur=getActiveIdx();
+
+  MONTHS.forEach((name,i)=>{
+    const m=d.months[i];
+    const tgt=monthTarget(i);
+    const spent=monthTotal(m);
+    const hasData=spent>0;
+    const isMay=i===0;
+    const won=!isMay&&hasData&&spent<=tgt;
+    const over=!isMay&&hasData&&spent>tgt;
+    const active=i===cur;
+
+    const card=document.createElement('div');
+    card.className='month-card'+(won?' won':over?' over':active?' active':'');
+
+    const pct=hasData&&tgt?Math.min((spent/tgt)*100,100):0;
+    const fc=won?' won':over?' over':'';
+
+    let st='',sc='';
+    if(isMay){
+      st=hasData?'baseline':'no data';
+    } else if(!hasData){
+      st=active?'in progress':'upcoming';
+    } else if(won){
+      st='$'+(tgt-spent).toLocaleString()+' under';sc='good';
+    } else {
+      st='$'+(spent-tgt).toLocaleString()+' over';sc='bad';
+    }
+
+    const travel=i===1?'<div class="month-travel">MV week — expect wash</div>':i===2?'<div class="month-travel">Canada — target $17,132</div>':'';
+    const baselineTag=isMay?'<div class="month-travel">Before the game</div>':'';
+
+    card.innerHTML=`
+      ${won?'<div class="win-mark">WIN</div>':''}
+      <div class="month-name">${name}</div>
+      <div class="month-tgt">${isMay?'Baseline — no target':'Target $'+tgt.toLocaleString()}</div>
+      ${travel}${baselineTag}
+      ${hasData?`<div class="month-actual">$${spent.toLocaleString()}</div>`:''}
+      ${!isMay?`<div class="bar"><div class="bar-fill${fc}" style="width:${pct}%"></div></div>`:''}
+      <div class="month-status ${sc}">${st}</div>
+      ${won?'<div class="month-reward">Dinner reward earned</div>':''}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderMeter(){
+  const d=loadData();
+  let saved=0;
+  d.months.forEach((m,i)=>{
+    if(i===0) return; // skip May — baseline only
+    const spent=monthTotal(m);
+    if(spent>0){const s=BASELINE-spent;if(s>0)saved+=s;}
+  });
+  const pct=Math.min((saved/SAVE_GOAL)*100,100);
+  document.getElementById('meterFill').style.width=pct+'%';
+  const el=document.getElementById('meterSaved');
+  el.textContent='$'+saved.toLocaleString();
+  el.setAttribute('data-pct',Math.round(pct)+'%');
+  document.getElementById('winBanner').style.display=saved>=SAVE_GOAL?'block':'none';
+}
+
+// ── CSV IMPORT ─────────────────────────────────────────────
+// Maps Simplifi category strings (lowercased) → game cat id
+// Partial match: if the category CONTAINS the key, it maps
+const CAT_MAP = [
+  // shopping
+  {match:'shopping',          id:'shopping'},
+  // groceries
+  {match:'groceries',         id:'groceries'},
+  {match:'meal plan',         id:'groceries'},
+  {match:'athletic greens',   id:'groceries'},
+  // dining
+  {match:'dining',            id:'dining'},
+  {match:'restaurants',       id:'dining'},
+  {match:'takeout',           id:'dining'},
+  {match:'take out',          id:'dining'},
+  {match:'coffee',            id:'dining'},
+  {match:'bars',              id:'dining'},
+  // personal care
+  {match:'personal care',     id:'personalcare'},
+  {match:'spa',               id:'personalcare'},
+  {match:'nail salon',        id:'personalcare'},
+  {match:'laundry',           id:'personalcare'},
+  {match:'hair',              id:'personalcare'},
+  // health
+  {match:'health',            id:'health'},
+  {match:'pharmacy',          id:'health'},
+  {match:'doctor',            id:'health'},
+  {match:'medical',           id:'health'},
+  // utilities
+  {match:'utilities',         id:'utilities'},
+  {match:'internet',          id:'utilities'},
+  {match:'cable',             id:'utilities'},
+  {match:'gas & electric',    id:'utilities'},
+  {match:'cell phone',        id:'utilities'},
+  {match:'electric',          id:'utilities'},
+  // transport
+  {match:'auto & transport',  id:'transport'},
+  {match:'rideshare',         id:'transport'},
+  {match:'public transport',  id:'transport'},
+  {match:'gas & fuel',        id:'transport'},
+  // gifts
+  {match:'gifts',             id:'gifts'},
+  // pets
+  {match:'pets',              id:'pets'},
+  {match:'pet food',          id:'pets'},
+  // entertainment
+  {match:'entertainment',     id:'entertainment'},
+  {match:'movies',            id:'entertainment'},
+  {match:'music',             id:'entertainment'},
+  // fitness
+  {match:'fitness',           id:'fitness'},
+  {match:'gym',               id:'fitness'},
+  // home variable
+  {match:'home:home supplies',id:'home'},
+  {match:'home variable',     id:'home'},
+  // charity
+  {match:'charity',           id:'charity'},
+  {match:'donations',         id:'charity'},
+];
+
+// Categories to always ignore
+const IGNORE = [
+  'work expenses','postage','shipping','software','storage','research',
+  'm&e','writing','professional services','subscriptions','refund',
+  'cash & atm','transfer','credit card','balance adjustment','investment',
+  'payroll','mortgage','coop maintenance','home:mortgage','home:coop',
+  'uncategorized','online storage','cell phone'
+];
+
+function mapCategory(raw){
+  const lower = raw.toLowerCase();
+  // Check ignore list first
+  for(const ig of IGNORE){
+    if(lower.includes(ig)) return null;
+  }
+  // Match to game category
+  for(const rule of CAT_MAP){
+    if(lower.includes(rule.match)) return rule.id;
+  }
+  return null; // unmatched — ignore
+}
+
+function importCSV(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const text = e.target.result;
+    const lines = text.trim().split('\n');
+    // Parse CSV rows (handle quoted fields)
+    function parseRow(line){
+      const result=[];let cur='';let inQ=false;
+      for(let i=0;i<line.length;i++){
+        if(line[i]==='"'){inQ=!inQ;}
+        else if(line[i]===','&&!inQ){result.push(cur.trim());cur='';}
+        else{cur+=line[i];}
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    const header = parseRow(lines[0]).map(h=>h.toLowerCase());
+    const catIdx = header.indexOf('category');
+    const amtIdx = header.indexOf('amount');
+    const exclIdx = header.indexOf('exclusion');
+
+    if(catIdx===-1||amtIdx===-1){
+      showCsvMsg('CSV format not recognised — check headers','err');
+      return;
+    }
+
+    // Accumulate totals per game cat
+    const totals = {};
+    CATS.forEach(c=>{ totals[c.id]=0; });
+    let matched=0, skipped=0;
+
+    for(let i=1;i<lines.length;i++){
+      if(!lines[i].trim()) continue;
+      const row = parseRow(lines[i]);
+      // Skip exclusions
+      if(exclIdx!==-1 && row[exclIdx] && row[exclIdx].toLowerCase()==='yes') continue;
+      const rawCat = row[catIdx]||'';
+      const amt = parseFloat(row[amtIdx]);
+      if(isNaN(amt)) continue;
+      // Positive = refund, negative = expense
+      const gameId = mapCategory(rawCat);
+      if(gameId){
+        totals[gameId] += Math.abs(amt) * (amt > 0 ? -1 : 1); // refunds subtract
+        matched++;
+      } else {
+        skipped++;
+      }
+    }
+
+    // Replace current month data with import
+    const d = loadData();
+    const i = getActiveIdx();
+    // Zero out all cats first
+    CATS.forEach(c=>{ d.months[i].cats[c.id]=0; });
+    // Then set imported totals
+    CATS.forEach(c=>{
+      if(totals[c.id]!==0){
+        d.months[i].cats[c.id] = Math.round(totals[c.id]);
+      }
+    });
+    d.months[i].total = monthTotal(d.months[i]);
+    saveData(d);
+    renderAll();
+    showCsvMsg(`✓ Imported — ${matched} transactions mapped, ${skipped} skipped`,'ok');
+    input.value=''; // reset so same file can be re-imported if needed
+  };
+  reader.readAsText(file);
+}
+
+function showCsvMsg(t,cls){
+  const el=document.getElementById('csvMsg');
+  el.textContent=t;
+  el.className='csv-msg '+cls;
+  setTimeout(()=>{el.textContent='';el.className='csv-msg';},6000);
+}
+
+// ── SNAPSHOT SHARE ─────────────────────────────────────────
+function shareSnapshot(){
+  const d = loadData();
+  // Encode just what we need: months data + active month
+  const payload = {
+    months: d.months,
+    active: getActiveIdx(),
+    date: new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})
+  };
+  const encoded = btoa(JSON.stringify(payload));
+  const url = window.location.href.split('?')[0] + '?snapshot=' + encoded;
+  navigator.clipboard.writeText(url).then(()=>{
+    const el = document.getElementById('shareMsg');
+    el.textContent = '✓ Link copied — send it to Hub!';
+    setTimeout(()=>{ el.textContent=''; }, 5000);
+  }).catch(()=>{
+    // Fallback: prompt with the URL
+    prompt('Copy this link and send to Hub:', url);
+  });
+}
+
+function renderSnapshot(payload){
+  // Hide main game, show snapshot
+  document.querySelector('.wrap').style.display='none';
+  const wrap = document.getElementById('snapshotWrap');
+  wrap.style.display='block';
+
+  const d = payload.months;
+  const active = payload.active;
+  const dateStr = payload.date || 'Latest update';
+
+  // Figure out current month name (active = index into MONTHS)
+  const activeName = MONTHS[active];
+  const activeTgt = monthTarget(active)||0;
+  const activeM = d[active]||{cats:{}};
+  const activeSpent = CATS.reduce((s,c)=>s+(activeM.cats[c.id]||0),0);
+  const activeRemain = activeTgt - activeSpent;
+  const activePct = activeTgt>0?Math.min(activeSpent/activeTgt*100,100):0;
+  const statusCls = activeSpent>activeTgt?'bad':activePct>80?'warn':'good';
+  const statusText = active===0?'Baseline month':
+    activeSpent>activeTgt?'Over budget':'On track';
+
+  // Savings meter
+  let saved=0;
+  d.forEach((m,i)=>{
+    if(i===0) return;
+    const spent=CATS.reduce((s,c)=>s+(m.cats[c.id]||0),0);
+    if(spent>0){const sv=BASELINE-spent;if(sv>0)saved+=sv;}
+  });
+  const meterPct=Math.min(saved/SAVE_GOAL*100,100);
+
+  // Scoreboard HTML
+  const scoreHTML = MONTHS.map((name,i)=>{
+    const m=d[i]||{cats:{}};
+    const tgt=monthTarget(i);
+    const spent=CATS.reduce((s,c)=>s+(m.cats[c.id]||0),0);
+    const hasData=spent>0;
+    const won=i>0&&hasData&&spent<=tgt;
+    const over=i>0&&hasData&&spent>tgt;
+    const isMay=i===0;
+    let st='',sc='';
+    if(isMay){st=hasData?'$'+spent.toLocaleString()+' baseline':'—';}
+    else if(!hasData){st='upcoming';}
+    else if(won){st='↓ $'+(tgt-spent).toLocaleString()+' under';sc='good';}
+    else{st='↑ $'+(spent-tgt).toLocaleString()+' over';sc='bad';}
+    return `<div class="snap-month-card${won?' won':over?' over':''}">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;">${name}</div>
+      <div style="font-size:11px;color:rgba(17,16,8,0.4);margin-bottom:4px;">${isMay?'baseline':'$'+( tgt||0).toLocaleString()}</div>
+      ${hasData?`<div style="font-size:15px;font-weight:700;">$${spent.toLocaleString()}</div>`:''}
+      <div style="font-size:11px;color:${sc==='good'?'var(--olive)':sc==='bad'?'var(--red)':'rgba(17,16,8,0.4)'};">${st}</div>
+    </div>`;
+  }).join('');
+
+  // Category breakdown HTML
+  const catHTML = CATS.map(c=>{
+    const spent_c = activeM.cats[c.id]||0;
+    if(spent_c===0&&c.target===0) return '';
+    const cpct = c.target>0?Math.min(spent_c/c.target*100,100):0;
+    const over = c.target>0&&spent_c>c.target;
+    const warn = !over&&cpct>85;
+    return `<div class="snap-cat-row">
+      <span class="snap-cat-name">${c.label}</span>
+      <div class="snap-cat-right">
+        <div class="snap-cat-spent${over?' over':''}">${'$'+spent_c.toLocaleString()}</div>
+        <div class="snap-cat-budget">${c.target>0?'of $'+c.target.toLocaleString():''}</div>
+        <div class="snap-bar"><div class="snap-bar-fill${over?' over':warn?' warn':''}" style="width:${cpct}%"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  wrap.innerHTML = `
+    <div class="snap-header">
+      <div class="snap-eyebrow">Hiatus Game 2026 — Progress Report</div>
+      <div class="snap-title">THE<br><span>HIATUS</span><br>GAME</div>
+      <div class="snap-date">As of ${dateStr}</div>
+    </div>
+
+    <div class="snap-section">
+      <div class="snap-section-head">${activeName} — This Month</div>
+      <div class="snap-status ${statusCls}">${statusText}</div>
+      ${active>0?`<div style="font-size:13px;margin-bottom:1rem;">
+        <strong>$${activeSpent.toLocaleString()}</strong> spent of $${activeTgt.toLocaleString()} target
+        ${activeRemain>=0?` — <span style="color:var(--olive)">$${activeRemain.toLocaleString()} left</span>`:`— <span style="color:var(--red)">$${Math.abs(activeRemain).toLocaleString()} over</span>`}
+      </div>`:''}
+      <div style="border:2px solid var(--ink);padding:16px;background:var(--chalk);">
+        ${catHTML}
+      </div>
+    </div>
+
+    <div class="snap-section">
+      <div class="snap-section-head">Scoreboard</div>
+      <div class="snap-month-grid">${scoreHTML}</div>
+    </div>
+
+    <div class="snap-section">
+      <div class="snap-section-head">Savings Meter</div>
+      <div class="snap-meter-big">$${saved.toLocaleString()}</div>
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(17,16,8,0.4);margin-bottom:12px;">saved vs doing nothing · goal: $${SAVE_GOAL.toLocaleString()}</div>
+      <div class="snap-meter-track"><div class="snap-meter-fill" style="width:${meterPct}%"></div></div>
+      <div style="font-size:11px;color:rgba(17,16,8,0.4);">${Math.round(meterPct)}% of the way there</div>
+    </div>
+
+    <div class="snap-coda">THIS IS <span>BY CHOICE</span> — NOT BY FORCE</div>
+  `;
+}
+
+// ── DETECT SNAPSHOT MODE ───────────────────────────────────
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const snap = params.get('snapshot');
+  if(snap){
+    try{
+      const payload = JSON.parse(atob(snap));
+      document.addEventListener('DOMContentLoaded',()=>renderSnapshot(payload));
+    } catch(e){
+      console.error('Invalid snapshot', e);
+    }
+  }
+})();
+
+function renderAll(){
+  renderDashboard();
+  renderScoreboard();
+  renderMeter();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const jsMonth = new Date().getMonth();
+  const idx = jsMonth < 5 ? 0 : Math.min(jsMonth - 4, 6);
+  document.getElementById('activeMonth').value=idx;
+  document.getElementById('breakdownMonth').textContent=MONTHS[idx];
+
+  // Check if snapshot mode
+  const params = new URLSearchParams(window.location.search);
+  if(params.get('snapshot')){
+    document.getElementById('signinOverlay').style.display='none';
+    return; // snapshot handles its own render
+  }
+
+  // Init Google Auth when APIs are ready
+  function tryInit(){
+    if(typeof google !== 'undefined' && typeof gapi !== 'undefined'){
+      initGoogleAuth();
+    } else {
+      setTimeout(tryInit, 200);
+    }
+  }
+  tryInit();
+});
+</script>
+</body>
+</html>
